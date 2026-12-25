@@ -1,0 +1,66 @@
+.credits-section {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    padding: 4rem 1rem;
+    margin-top: 4rem;
+    font-family: var(--font-main);
+    border-top: 1px solid var(--color-border);
+    position: relative;
+    z-index: 10;
+}
+
+.credits-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.credits-title {
+    font-family: var(--font-main);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    color: var(--color-text-secondary);
+    text-align: left;
+}
+
+.credits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.credits-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.credits-label {
+    font-weight: 800;
+    color: var(--color-text);
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.credits-value {
+    color: var(--color-text-secondary);
+    font-weight: 600;
+    line-height: 1.5;
+    font-size: 0.9rem;
+}
+
+.credits-copyright {
+    border-top: 1px solid var(--color-border);
+    padding-top: 2rem;
+    font-size: 0.75rem;
+    color: var(--color-text-secondary);
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .credits-section {
+        padding-bottom: 200px;
+        /* Ensure space for bottom bars/FAB */
+    }
+}

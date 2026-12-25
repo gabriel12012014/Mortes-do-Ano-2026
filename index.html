@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>As mortes que marcaram 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+  <script>
+    // Script genérico para avisar altura em iframes (resizing)
+    // Script genérico para avisar altura em iframes (resizing)
+    function sendHeight() {
+      const body = document.body;
+      const html = document.documentElement;
+
+      // Calcula a altura máxima entre várias propriedades para garantir compatibilidade
+      const height = Math.max(
+        body.scrollHeight, body.offsetHeight,
+        html.clientHeight, html.scrollHeight, html.offsetHeight
+      );
+
+      // Envia mensagem padrão
+      window.parent.postMessage({ type: 'resize', height: height }, '*');
+      // Envia apenas o valor (usado por alguns sistemas legados)
+      window.parent.postMessage(height, '*');
+    }
+
+    window.addEventListener('load', sendHeight);
+    window.addEventListener('resize', sendHeight);
+
+    // Monitorar mudanças no DOM (carregamento de imagens, "ver mais", etc)
+    const observer = new MutationObserver(sendHeight);
+    observer.observe(document.body, { attributes: true, childList: true, subtree: true });
+
+    // Verificação periódica mais frequente no início e depois espaçada
+    setInterval(sendHeight, 1000);
+    // Garantir envio após renderização inicial do React
+    setTimeout(sendHeight, 500);
+    setTimeout(sendHeight, 1500);
+    setTimeout(sendHeight, 3000);
+  </script>
+</body>
+
+</html>

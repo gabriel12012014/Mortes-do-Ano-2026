@@ -1,0 +1,223 @@
+@font-face {
+  font-family: 'Globotipo';
+  font-style: normal;
+  font-weight: 500;
+  src: url('https://s3.glbimg.com/v1/AUTH_8b29beb0cbe247a296f902be2fe084b6/fonts/globo-rg-lt.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Globotipo';
+  font-style: normal;
+  font-weight: 600;
+  src: url('https://s3.glbimg.com/v1/AUTH_8b29beb0cbe247a296f902be2fe084b6/fonts/globo-rg.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Globotipo';
+  font-style: normal;
+  font-weight: 700;
+  src: url('https://s3.glbimg.com/v1/AUTH_8b29beb0cbe247a296f902be2fe084b6/fonts/globo-bd-lt.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Globotipo';
+  font-style: normal;
+  font-weight: 800;
+  src: url('https://s3.glbimg.com/v1/AUTH_8b29beb0cbe247a296f902be2fe084b6/fonts/globo-bd.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Globotipo';
+  font-style: normal;
+  font-weight: 900;
+  src: url('https://s3.glbimg.com/v1/AUTH_8b29beb0cbe247a296f902be2fe084b6/fonts/globo-bk-lt.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Globotipo';
+  font-style: normal;
+  font-weight: 950;
+  src: url('https://s3.glbimg.com/v1/AUTH_8b29beb0cbe247a296f902be2fe084b6/fonts/globo-bk.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Globotipo';
+  font-style: normal;
+  font-weight: 1000;
+  src: url('https://s3.glbimg.com/v1/AUTH_8b29beb0cbe247a296f902be2fe084b6/fonts/globo-bk.woff2') format('woff2');
+}
+
+:root {
+  --font-main: 'Globotipo', sans-serif;
+  --font-heading: 'Globotipo', sans-serif;
+
+  /* Light Mode Colors */
+  --color-bg: #f7f7f7;
+  --color-bg-secondary: #ffffff;
+  --color-bg-hover: #f0f0f0;
+  --color-text: #333333;
+  --color-text-secondary: #666666;
+  --color-text-inverse: #ffffff;
+  --color-accent: #C4170C;
+  /* G1 Red */
+  --color-border: #e0e0e0;
+  --color-shadow: rgba(0, 0, 0, 0.05);
+
+  /* Helper map for specific white/black usage */
+  --color-white: #ffffff;
+  --color-black: #000000;
+}
+
+.dark-mode {
+  /* Dark Mode Colors */
+  --color-bg: #121212;
+  --color-bg-secondary: #1e1e1e;
+  --color-bg-hover: #2d2d2d;
+  --color-text: #e0e0e0;
+  --color-text-secondary: #a0a0a0;
+  --color-text-inverse: #121212;
+  --color-border: #333333;
+  --color-shadow: rgba(0, 0, 0, 0.3);
+
+  /* In dark mode, 'white' elements might need to be dark and vice versa if used directly, 
+     but better to use functional variables. Overriding these for safety where used directly. */
+  --color-white: #1e1e1e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  background-color: var(--color-bg);
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+.app-container {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+.intro-section {
+  max-width: 650px;
+  margin: 128px auto;
+  padding: 0rem;
+  text-align: left;
+  background-color: var(--color-bg);
+}
+
+.intro-section p {
+  font-family: var(--font-main);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  line-height: 2.4rem;
+  text-wrap: pretty;
+  text-align: left;
+}
+
+.app-body {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  gap: 40px;
+  background-color: var(--color-bg);
+}
+
+
+
+.right-column {
+  flex: 1;
+}
+
+
+
+.month-section {
+  margin-bottom: 60px;
+  scroll-margin-top: 120px;
+  /* Offset for sticky header */
+  background-color: var(--color-bg);
+}
+
+.month-title {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-text);
+  margin-bottom: 24px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border);
+  text-transform: capitalize;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .app-body {
+    flex-direction: column;
+    padding: 0;
+    /* Full width for Timeline and FilterBar */
+    gap: 0;
+    padding-bottom: 60px;
+    /* Space for fixed bottom FilterBar */
+  }
+
+  .left-column {
+    width: 100%;
+    /* Allow full width on mobile */
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    /* High enough to be above content but below modals */
+    background-color: var(--color-bg);
+  }
+
+  .months-container {
+    padding: 0;
+    /* Restore padding for content */
+  }
+
+  .month-title {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .intro-section {
+    margin: 0;
+    padding: 16px;
+  }
+
+  .app-container {
+    padding-bottom: 120px;
+  }
+}
+
+@media (min-width: 769px) {
+  .left-column {
+    /* Desktop: sticky column */
+    width: 200px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 50px;
+    height: fit-content;
+    align-self: flex-start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .intro-section {
+    margin: 32px auto 129px;
+  }
+}
